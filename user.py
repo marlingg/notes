@@ -87,13 +87,25 @@ def profile(request: Request ,user_id: str | None = Cookie(default = None)):
 @app.post("/update_avatar")
 def user_avatar(request: Request, avatar_url: str = Form(...), user_id: str | None = Cookie(default = None)):
     sql = f"""UPDATE users
-        SET user_avatar = '{avatar_url}'
-        WHERE user_id = '{user_id}';"""
+        SET user_avatar = %s
+        WHERE user_id = %s;"""
 
-    cursor.execute(sql)
+    cursor.execute(sql, (avatar_url, user_id))
     conn.commit()
     return RedirectResponse(
-            url=f"/profile?userid={user_id}",
+            url=f"/profile?user_id={user_id}",
             status_code=303 
         )
-    
+
+@app.post("/update_name")
+def user_avatar(request: Request, new_name: str = Form(...), user_id: str | None = Cookie(default = None)):
+    sql = f"""UPDATE users
+        SET user_name = %s
+        WHERE user_id = %s;"""
+
+    cursor.execute(sql, (new_name, user_id))
+    conn.commit()
+    return RedirectResponse(
+            url=f"/profile?user_id={user_id}",
+            status_code=303 
+        )
