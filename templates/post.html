@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ post[1] }} — Мои заметки</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --bg:#0A0A10;
+            --surface:#15151E;
+            --surface-2:#1B1B26;
+            --line: rgba(255,255,255,0.12);
+            --acid:#C6FF3D;
+            --pink:#FF3DAE;
+            --cyan:#33E1FF;
+            --amber:#FFC23D;
+            --text:#F2F2F7;
+            --muted:#8E8EA3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background:
+                radial-gradient(circle at 1px 1px, rgba(255,255,255,0.04) 1px, transparent 1px) 0 0/24px 24px,
+                linear-gradient(180deg, #0A0A10 0%, #0D0D16 100%);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 800px;
+            margin: auto;
+            padding: 40px 0 70px;
+        }
+
+        /* TOP */
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .back-button {
+            text-decoration: none;
+            color: var(--text);
+            background: var(--surface);
+            border: 2px solid var(--line);
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .back-button:hover {
+            transform: translateX(-3px);
+            border-color: var(--pink);
+            color: var(--pink);
+        }
+
+        .note-label {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* NOTE */
+
+        .note {
+            position: relative;
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 48px 44px 40px;
+            border: 2px dashed var(--pink);
+            box-shadow:
+                0 0 60px -10px rgba(255,61,174,0.35),
+                0 30px 70px rgba(0,0,0,0.6);
+        }
+
+        .pin {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--pink);
+            color: #0A0A10;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 7px 16px;
+            border-radius: 8px;
+            box-shadow: 0 0 22px rgba(255, 61, 174, 0.55);
+        }
+
+        .title {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: var(--text);
+            word-break: break-word;
+        }
+
+        .text {
+            color: #B4B4C4;
+            font-size: 17px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .note-footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--line);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .note-id {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .delete-button {
+            color: var(--pink);
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .delete-button:hover {
+            background: rgba(255, 61, 174, 0.12);
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            .container {
+                padding: 25px 0 50px;
+            }
+
+            .note {
+                padding: 40px 24px 30px;
+            }
+
+            .title {
+                font-size: 22px;
+            }
+
+            .text {
+                font-size: 16px;
+            }
+
+            .note-footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top">
+
+        <a href="/all_html" class="back-button">
+            ← Все заметки
+        </a>
+
+        <span class="note-label">
+            📝 заметка #{{ post[0] }}
+        </span>
+
+    </div>
+
+
+    <div class="note">
+
+        <div class="pin">заметка</div>
+
+        <h1 class="title">
+            {{ post[1] }}
+        </h1>
+
+        <div class="text">
+            {{ post[2] }}
+        </div>
+
+
+        <div class="note-footer">
+
+            <span class="note-id">
+                ID: #{{ post[0] }}
+            </span>
+            <span class="note-id">
+                Создано: #{{ post[4] }}
+            </span>
+
+            <a
+                href="/delete?post={{ post[0] }}"
+                class="delete-button"
+                onclick="return confirm('Удалить эту заметку?');"
+            >
+                🗑 Удалить заметку
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

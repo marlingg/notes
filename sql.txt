@@ -1,0 +1,80 @@
+ALTER TABLE users
+ADD COLUMN id SERIAL PRIMARY KEY;
+
+
+ALTER TABLE users 
+ADD COLUMN user_name VARCHAR(32) NOT NULL
+
+ALTER TABLE users 
+DELETE COLUMN user_password VARCHAR(64) NOT NULL
+
+
+
+ALTER TABLE posts
+ADD COLUMN id SERIAL PRIMARY KEY;
+
+
+ALTER TABLE posts 
+ADD COLUMN title VARCHAR(32) NOT NULL;
+
+ALTER TABLE  posts 
+ADD COLUMN textP VARCHAR(128) NOT NULL;
+
+ALTER TABLE posts
+ADD COLUMN author VARCHAR(32) NOT NULL;
+
+SELECT column_name, data_type, is_nullable
+FROM information_schema.columns
+WHERE table_name = 'posts'; 	
+	
+SELECT * FROM posts;
+SELECT * FROM users;
+
+ALTER TABLE users
+DROP COLUMN user_avatar;
+
+DELETE FROM posts WHERE id = 1;
+	
+DELETE FROM users WHERE COLUMN name = "email";
+
+
+ALTER TABLE posts
+ADD COLUMN date TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
+
+ALTER TABLE users
+ADD COLUMN reg_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
+
+SELECT id, title, author, date
+FROM posts;
+
+
+
+
+CREATE TABLE users (
+    user_id SERIAL PRIMARY KEY,
+    user_name VARCHAR(32) NOT NULL,
+    user_password VARCHAR(32) NOT NULL
+	
+);
+
+
+ALTER TABLE users
+ADD COLUMN user_avatar VARCHAR(64);
+
+
+ALTER TABLE users ADD COLUMN user_avatar VARCHAR(500);
+
+ALTER TABLE users
+ADD COLUMN registration_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
+
+ALTER TABLE posts
+ADD COLUMN user_id INTEGER;	
+
+ALTER TABLE posts
+ADD CONSTRAINT fk_posts_user
+FOREIGN KEY (user_id)
+REFERENCES users(user_id);
+
+
+
+DROP TABLE users;

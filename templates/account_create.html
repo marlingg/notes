@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создать аккаунт · Блокнот</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --bg:#0A0A10;
+            --surface:#15151E;
+            --surface-2:#1B1B26;
+            --line: rgba(255,255,255,0.12);
+            --acid:#C6FF3D;
+            --pink:#FF3DAE;
+            --cyan:#33E1FF;
+            --amber:#FFC23D;
+            --text:#F2F2F7;
+            --muted:#8E8EA3;
+        }
+
+        *{margin:0;padding:0;box-sizing:border-box;}
+
+        body{
+            font-family:'Manrope',sans-serif;
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:30px;
+            position:relative;
+            overflow:hidden;
+            background:
+                radial-gradient(circle at 1px 1px, rgba(255,255,255,0.045) 1px, transparent 1px) 0 0/24px 24px,
+                linear-gradient(180deg, #0A0A10 0%, #0D0D16 100%);
+        }
+
+        body::before{
+            content:"";
+            position:absolute;
+            width:480px;height:480px;
+            border-radius:50%;
+            background:radial-gradient(circle, rgba(198,255,61,0.20), transparent 65%);
+            filter:blur(10px);
+            top:-160px; right:-160px;
+        }
+
+        .card{
+            position:relative;
+            width:100%;
+            max-width:400px;
+            background:var(--surface);
+            border-radius:18px;
+            padding:44px 38px 36px;
+            border:2px dashed var(--acid);
+            box-shadow:
+                0 0 60px -10px rgba(198,255,61,0.35),
+                0 30px 70px rgba(0,0,0,0.6);
+            z-index:1;
+        }
+
+        .tab{
+            position:absolute;
+            top:-16px; left:38px;
+            background:var(--acid);
+            color:#0A0A10;
+            font-family:'JetBrains Mono',monospace;
+            font-weight:700;
+            font-size:11px;
+            letter-spacing:0.08em;
+            text-transform:uppercase;
+            padding:7px 13px;
+            border-radius:8px;
+            box-shadow:0 0 20px rgba(198,255,61,0.55);
+        }
+
+        h1{
+            font-family:'Unbounded',sans-serif;
+            font-size:26px;
+            font-weight:700;
+            color:var(--text);
+            margin-bottom:8px;
+        }
+
+        .subtitle{
+            color:var(--muted);
+            font-size:14px;
+            margin-bottom:30px;
+        }
+
+        .field{
+            margin-bottom:20px;
+        }
+
+        label{
+            display:block;
+            font-family:'JetBrains Mono',monospace;
+            font-size:11px;
+            font-weight:700;
+            text-transform:uppercase;
+            letter-spacing:0.08em;
+            color:var(--muted);
+            margin-bottom:8px;
+        }
+
+        input{
+            width:100%;
+            border:none;
+            border-bottom:2px solid var(--line);
+            background:transparent;
+            padding:10px 2px;
+            font-family:'Manrope',sans-serif;
+            font-size:16px;
+            color:var(--text);
+            outline:none;
+            transition:border-color 0.2s;
+        }
+
+        input::placeholder{color:#4E4E5E;}
+
+        input:focus{border-color:var(--acid);}
+
+        button{
+            width:100%;
+            margin-top:28px;
+            padding:15px;
+            border:none;
+            border-radius:12px;
+            background:var(--acid);
+            color:#0A0A10;
+            font-family:'Unbounded',sans-serif;
+            font-weight:600;
+            font-size:15px;
+            cursor:pointer;
+            transition:transform 0.18s ease, box-shadow 0.18s ease;
+            box-shadow:0 0 30px rgba(198,255,61,0.4);
+        }
+
+        button:hover{
+            transform:translateY(-2px);
+            box-shadow:0 0 40px rgba(198,255,61,0.6);
+        }
+
+        .switch{
+            margin-top:22px;
+            text-align:center;
+            font-size:13px;
+            color:var(--muted);
+        }
+
+        .switch a{
+            color:var(--acid);
+            text-decoration:none;
+            font-weight:700;
+        }
+
+        .switch a:hover{text-decoration:underline;}
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <span class="tab">регистрация</span>
+        <h1>Заведи блокнот</h1>
+        <p class="subtitle">Пара полей — и всё готово</p>
+
+        <form action="/new_account" method="post">
+            <div class="field">
+                <label for="name">имя</label>
+                <input type="text" id="name" name="name" placeholder="как тебя звать">
+            </div>
+            <div class="field">
+                <label for="password">пароль</label>
+                <input type="text" id="password" name="password" placeholder="придумай пароль">
+            </div>
+            <button type="submit">создать</button>
+        </form>
+
+        <p class="switch">уже есть аккаунт? <a href="/autorization">войти</a></p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Мои заметки</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --bg:#0A0A10;
+            --surface:#15151E;
+            --surface-2:#1B1B26;
+            --line:rgba(255,255,255,0.12);
+            --acid:#C6FF3D;
+            --pink:#FF3DAE;
+            --cyan:#33E1FF;
+            --amber:#FFC23D;
+            --text:#F2F2F7;
+            --muted:#8E8EA3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background:
+                radial-gradient(
+                    circle at 1px 1px,
+                    rgba(255,255,255,0.04) 1px,
+                    transparent 1px
+                ) 0 0/24px 24px,
+                linear-gradient(
+                    180deg,
+                    #0A0A10 0%,
+                    #0D0D16 100%
+                );
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1080px;
+            margin: auto;
+            padding: 45px 0 70px;
+        }
+
+        /* HEADER */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            width: 54px;
+            height: 54px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--surface);
+            border: 2px solid var(--pink);
+            border-radius: 14px;
+            font-size: 27px;
+            box-shadow: 0 0 26px rgba(255, 61, 174, 0.4);
+        }
+
+        .logo h1 {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 26px;
+            color: var(--text);
+        }
+
+        .logo p {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        /* AVATAR */
+
+        .profile-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            border: 2px solid var(--cyan);
+            background: var(--surface-2);
+            box-shadow: 0 0 16px rgba(51, 225, 255, 0.3);
+        }
+
+        /* ADD BUTTON */
+
+        .add-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            background: var(--acid);
+            color: #0A0A10;
+            padding: 13px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            box-shadow: 0 0 26px rgba(198, 255, 61, 0.4);
+            transition: 0.2s;
+        }
+
+        .add-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 36px rgba(198, 255, 61, 0.6);
+        }
+
+        /* PROFILE BADGE */
+
+        .profile-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--cyan);
+            background: var(--surface);
+            border: 2px solid var(--cyan);
+            padding: 10px 16px;
+            border-radius: 30px;
+            box-shadow: 0 0 20px rgba(51, 225, 255, 0.3);
+            transition: 0.2s;
+        }
+
+        .profile-badge::before {
+            content: "●";
+            color: var(--cyan);
+            font-size: 10px;
+        }
+
+        .profile-badge:hover {
+            box-shadow: 0 0 30px rgba(51, 225, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* POSTS */
+
+        .posts {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .post {
+            position: relative;
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 24px;
+            min-height: 210px;
+            display: flex;
+            flex-direction: column;
+            border: 2px dashed var(--line);
+            transition: 0.25s;
+            overflow: hidden;
+        }
+
+        .post:nth-child(4n + 1) {
+            border-color: var(--acid);
+            box-shadow: 0 0 0 rgba(0,0,0,0);
+        }
+
+        .post:nth-child(4n + 2) {
+            border-color: var(--cyan);
+        }
+
+        .post:nth-child(4n + 3) {
+            border-color: var(--pink);
+        }
+
+        .post:nth-child(4n + 4) {
+            border-color: var(--amber);
+        }
+
+        .post:nth-child(4n + 1):hover {
+            box-shadow: 0 0 40px -8px rgba(198,255,61,0.4);
+        }
+
+        .post:nth-child(4n + 2):hover {
+            box-shadow: 0 0 40px -8px rgba(51,225,255,0.4);
+        }
+
+        .post:nth-child(4n + 3):hover {
+            box-shadow: 0 0 40px -8px rgba(255,61,174,0.4);
+        }
+
+        .post:nth-child(4n + 4):hover {
+            box-shadow: 0 0 40px -8px rgba(255,194,61,0.4);
+        }
+
+        .post:hover {
+            transform: translateY(-5px);
+        }
+
+        .post-title-link {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .post-title {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text);
+            word-break: break-word;
+        }
+
+        .post-title-link:hover .post-title {
+            color: var(--acid);
+        }
+
+        .post-text {
+            color: #A7A7B8;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            word-break: break-word;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1;
+        }
+
+        /* FOOTER */
+
+        .post-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px dashed var(--line);
+        }
+
+        .post-id {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--surface-2);
+            color: var(--muted);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .delete-button {
+            color: var(--pink);
+            text-decoration: none;
+            padding: 7px 11px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .delete-button:hover {
+            background: rgba(255, 61, 174, 0.12);
+        }
+
+        /* EMPTY */
+
+        .empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            background: var(--surface);
+            border: 2px dashed var(--line);
+            border-radius: 20px;
+            padding: 80px 30px;
+        }
+
+        .empty-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .empty h2 {
+            font-family: 'Unbounded', sans-serif;
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            color: var(--muted);
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            .container {
+                padding: 25px 0 50px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 18px;
+            }
+
+            .logo {
+                justify-content: center;
+            }
+
+            .header-actions {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .posts {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                📓
+            </div>
+
+            <div>
+                <h1>Мои заметки</h1>
+                <p>все мысли в одном месте</p>
+            </div>
+
+        </div>
+
+
+        <div class="header-actions">
+
+            <!-- АВАТАР -->
+            <img
+                src="{{user_avatar}}"
+                alt="Аватар"
+                class="profile-avatar"
+            >
+
+            <!-- ПРОФИЛЬ -->
+            <a
+                href="/profile?user_id={{user_id}}"
+                class="profile-badge"
+            >
+                {{user_name}}
+            </a>
+
+            <!-- НОВАЯ ЗАМЕТКА -->
+            <a
+                href="/add_new_html"
+                class="add-button"
+            >
+                ✨ Новая заметка
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- POSTS -->
+
+    <div class="posts">
+
+        {% for post in all %}
+
+        <div class="post">
+
+            <a
+                href="/post?id={{ post[0] }}"
+                class="post-title-link"
+            >
+
+                <div class="post-title">
+                    {{ post[1] }}
+                </div>
+
+            </a>
+
+
+            <div class="post-text">
+                {{ post[2] }}
+            </div>
+
+
+            <div class="post-footer">
+
+                <span class="post-id">
+                    #{{ post[0] }}
+                </span>
+
+
+                <a
+                    href="/delete?post={{ post[0] }}"
+                    class="delete-button"
+                >
+                    🗑 Удалить
+                </a>
+
+            </div>
+
+        </div>
+
+
+        {% else %}
+
+        <div class="empty">
+
+            <div class="empty-icon">
+                📭
+            </div>
+
+            <h2>Заметок пока нет</h2>
+
+            <p>
+                Создай свою первую заметку!
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

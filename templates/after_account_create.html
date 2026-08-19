@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Готово · Блокнот</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --bg:#0A0A10;
+            --surface:#15151E;
+            --surface-2:#1B1B26;
+            --line: rgba(255,255,255,0.12);
+            --acid:#C6FF3D;
+            --pink:#FF3DAE;
+            --cyan:#33E1FF;
+            --amber:#FFC23D;
+            --text:#F2F2F7;
+            --muted:#8E8EA3;
+        }
+
+        *{margin:0;padding:0;box-sizing:border-box;}
+
+        body{
+            font-family:'Manrope',sans-serif;
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:30px;
+            position:relative;
+            overflow:hidden;
+            background:
+                radial-gradient(circle at 1px 1px, rgba(255,255,255,0.045) 1px, transparent 1px) 0 0/24px 24px,
+                linear-gradient(180deg, #0A0A10 0%, #0D0D16 100%);
+        }
+
+        body::before{
+            content:"";
+            position:absolute;
+            width:520px;height:520px;
+            border-radius:50%;
+            background:radial-gradient(circle, rgba(255,61,174,0.22), transparent 65%);
+            filter:blur(10px);
+            top:-170px; left:-170px;
+        }
+
+        .confetti{
+            position:absolute;
+            border-radius:2px;
+            opacity:0.9;
+        }
+
+        .card{
+            position:relative;
+            z-index:1;
+            width:100%;
+            max-width:420px;
+            background:var(--surface);
+            border-radius:20px;
+            padding:50px 42px 42px;
+            text-align:center;
+            border:2px dashed var(--pink);
+            box-shadow:
+                0 0 60px -10px rgba(255,61,174,0.4),
+                0 30px 70px rgba(0,0,0,0.6);
+        }
+
+        .tab{
+            position:absolute;
+            top:-17px; left:50%;
+            transform:translateX(-50%);
+            background:var(--pink);
+            color:#0A0A10;
+            font-family:'JetBrains Mono',monospace;
+            font-weight:700;
+            font-size:11px;
+            letter-spacing:0.08em;
+            text-transform:uppercase;
+            padding:7px 16px;
+            border-radius:8px;
+            box-shadow:0 0 22px rgba(255,61,174,0.55);
+        }
+
+        .badge{
+            width:72px;height:72px;
+            margin:0 auto 22px;
+            border-radius:50%;
+            background:var(--surface-2);
+            border:2px solid var(--amber);
+            display:flex;align-items:center;justify-content:center;
+            font-size:34px;
+            box-shadow:0 0 30px rgba(255,194,61,0.4);
+        }
+
+        h1{
+            font-family:'Unbounded',sans-serif;
+            font-size:26px;
+            font-weight:700;
+            color:var(--text);
+            line-height:1.35;
+            margin-bottom:12px;
+        }
+
+        h1 span{
+            color:var(--pink);
+            text-shadow:0 0 18px rgba(255,61,174,0.6);
+        }
+
+        p.sub{
+            color:var(--muted);
+            font-size:14px;
+            margin-bottom:34px;
+        }
+
+        a.btn{
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            text-decoration:none;
+            font-family:'Unbounded',sans-serif;
+            font-weight:600;
+            font-size:15px;
+            padding:15px 28px;
+            border-radius:12px;
+            background:var(--pink);
+            color:#0A0A10;
+            box-shadow:0 0 30px rgba(255,61,174,0.45);
+            transition:transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        a.btn:hover{
+            transform:translateY(-3px);
+            box-shadow:0 0 42px rgba(255,61,174,0.65);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <span class="tab">аккаунт создан</span>
+        <div class="badge">🎉</div>
+        <h1>ого, вітаю, <span>{{user_name}}</span>!</h1>
+        <p class="sub">Твой блокнот уже ждёт первую запись</p>
+        <a href="/autorization" class="btn">ввійти →</a>
+    </div>
+
+    <script>
+        // лёгкое неоновое конфетти без внешних зависимостей
+        const colors = ['#C6FF3D', '#FF3DAE', '#33E1FF', '#FFC23D'];
+        for (let i = 0; i < 26; i++) {
+            const el = document.createElement('div');
+            el.className = 'confetti';
+            const size = 6 + Math.random() * 8;
+            el.style.width = size + 'px';
+            el.style.height = size + 'px';
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.top = (-10 - Math.random() * 30) + 'vh';
+            el.style.background = colors[i % colors.length];
+            el.style.boxShadow = `0 0 10px ${colors[i % colors.length]}`;
+            el.style.transform = `rotate(${Math.random()*360}deg)`;
+            el.style.transition = `top ${3 + Math.random()*2}s linear, opacity 1s ease ${2.5 + Math.random()}s`;
+            document.body.appendChild(el);
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    el.style.top = (100 + Math.random()*10) + 'vh';
+                    el.style.opacity = '0';
+                }, 50);
+            });
+        }
+    </script>
+
+</body>
+</html>

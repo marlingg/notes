@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль · Блокнот</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --bg:#0A0A10;
+            --surface:#15151E;
+            --surface-2:#1B1B26;
+            --line: rgba(255,255,255,0.12);
+            --acid:#C6FF3D;
+            --pink:#FF3DAE;
+            --cyan:#33E1FF;
+            --amber:#FFC23D;
+            --text:#F2F2F7;
+            --muted:#8E8EA3;
+        }
+
+        *{margin:0;padding:0;box-sizing:border-box;}
+
+        body{
+            font-family:'Manrope',sans-serif;
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:30px;
+            position:relative;
+            overflow:hidden;
+            background:
+                radial-gradient(circle at 1px 1px, rgba(255,255,255,0.045) 1px, transparent 1px) 0 0/24px 24px,
+                linear-gradient(180deg, #0A0A10 0%, #0D0D16 100%);
+        }
+
+        body::before{
+            content:"";
+            position:absolute;
+            width:480px;height:480px;
+            border-radius:50%;
+            background:radial-gradient(circle, rgba(51,225,255,0.20), transparent 65%);
+            filter:blur(10px);
+            top:-160px; right:-160px;
+        }
+
+        .back{
+            position:absolute;
+            top:30px; left:30px;
+            text-decoration:none;
+            color:var(--muted);
+            font-weight:600;
+            font-size:14px;
+            transition:0.2s;
+            z-index:2;
+        }
+
+        .back:hover{color:var(--acid);}
+
+        .card{
+            position:relative;
+            width:100%;
+            max-width:380px;
+            background:var(--surface);
+            border-radius:18px;
+            padding:44px 38px 38px;
+            border:2px dashed var(--cyan);
+            box-shadow:
+                0 0 60px -10px rgba(51,225,255,0.35),
+                0 30px 70px rgba(0,0,0,0.6);
+            text-align:center;
+            z-index:1;
+        }
+
+        .tab{
+            position:absolute;
+            top:-16px; left:50%;
+            transform:translateX(-50%);
+            background:var(--cyan);
+            color:#0A0A10;
+            font-family:'JetBrains Mono',monospace;
+            font-weight:700;
+            font-size:11px;
+            letter-spacing:0.08em;
+            text-transform:uppercase;
+            padding:7px 16px;
+            border-radius:8px;
+            box-shadow:0 0 20px rgba(51,225,255,0.55);
+        }
+
+        /* AVATAR */
+
+        .avatar-wrap{
+            position:relative;
+            width:88px; height:88px;
+            margin:0 auto 14px;
+        }
+
+        .avatar{
+            width:88px; height:88px;
+            border-radius:50%;
+            background:var(--surface-2);
+            border:2px solid var(--pink);
+            display:flex; align-items:center; justify-content:center;
+            font-size:36px;
+            overflow:hidden;
+            box-shadow:0 0 28px rgba(255,61,174,0.4);
+        }
+
+       .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+        .avatar-edit{
+            position:absolute;
+            bottom:-2px; right:-2px;
+            width:30px; height:30px;
+            border-radius:50%;
+            background:var(--acid);
+            color:#0A0A10;
+            border:3px solid var(--surface);
+            display:flex; align-items:center; justify-content:center;
+            font-size:14px;
+            cursor:pointer;
+            box-shadow:0 0 16px rgba(198,255,61,0.5);
+            transition:0.2s;
+        }
+
+        .avatar-edit:hover{
+            transform:scale(1.1);
+            box-shadow:0 0 24px rgba(198,255,61,0.7);
+        }
+
+        .name{
+            font-family:'Unbounded',sans-serif;
+            font-size:24px;
+            font-weight:700;
+            color:var(--text);
+            margin-bottom:8px;
+            word-break:break-word;
+        }
+
+        .reg-date{
+            font-family:'JetBrains Mono',monospace;
+            font-size:12px;
+            color:var(--muted);
+            margin-bottom:18px;
+        }
+
+        .id-chip{
+            display:inline-flex;
+            align-items:center;
+            gap:6px;
+            font-family:'JetBrains Mono',monospace;
+            font-size:12px;
+            font-weight:700;
+            color:var(--muted);
+            background:var(--surface-2);
+            border:1px solid var(--line);
+            padding:8px 14px;
+            border-radius:30px;
+        }
+
+        .id-chip::before{
+            content:"●";
+            color:var(--acid);
+            font-size:9px;
+        }
+
+        /* MODAL */
+
+        .modal-overlay{
+            display:none;
+            position:fixed;
+            inset:0;
+            background:rgba(5,5,9,0.75);
+            backdrop-filter:blur(3px);
+            align-items:center;
+            justify-content:center;
+            z-index:10;
+            padding:20px;
+        }
+
+        .modal-overlay.open{
+            display:flex;
+        }
+
+        .modal{
+            position:relative;
+            width:100%;
+            max-width:360px;
+            background:var(--surface);
+            border-radius:18px;
+            padding:36px 30px 28px;
+            border:2px dashed var(--acid);
+            box-shadow:
+                0 0 60px -10px rgba(198,255,61,0.35),
+                0 30px 70px rgba(0,0,0,0.6);
+        }
+
+        .modal .tab{
+            background:var(--acid);
+            box-shadow:0 0 20px rgba(198,255,61,0.55);
+        }
+
+        .modal h3{
+            font-family:'Unbounded',sans-serif;
+            font-size:18px;
+            color:var(--text);
+            margin-bottom:6px;
+            text-align:center;
+        }
+
+        .modal p{
+            color:var(--muted);
+            font-size:13px;
+            text-align:center;
+            margin-bottom:22px;
+        }
+
+        .modal input{
+            width:100%;
+            border:none;
+            border-bottom:2px solid var(--line);
+            background:transparent;
+            padding:10px 2px;
+            font-family:'Manrope',sans-serif;
+            font-size:15px;
+            color:var(--text);
+            outline:none;
+            transition:0.2s;
+            margin-bottom:26px;
+        }
+
+        .modal input::placeholder{color:#4E4E5E;}
+
+        .modal input:focus{border-color:var(--acid);}
+
+        .modal-buttons{
+            display:flex;
+            gap:10px;
+        }
+
+        .modal-buttons button{
+            flex:1;
+            padding:13px;
+            border-radius:11px;
+            font-family:'Unbounded',sans-serif;
+            font-size:13px;
+            font-weight:600;
+            cursor:pointer;
+            border:none;
+            transition:0.2s;
+        }
+
+        .modal-cancel{
+            background:var(--surface-2);
+            color:var(--muted);
+            border:2px solid var(--line) !important;
+        }
+
+        .modal-cancel:hover{
+            border-color:var(--muted) !important;
+            color:var(--text);
+        }
+
+        .modal-confirm{
+            background:var(--acid);
+            color:#0A0A10;
+            box-shadow:0 0 24px rgba(198,255,61,0.4);
+        }
+
+        .modal-confirm:hover{
+            transform:translateY(-2px);
+            box-shadow:0 0 32px rgba(198,255,61,0.6);
+        }
+
+        .add-photo-link{
+            display:inline-block;
+            margin-top:2px;
+            background:none;
+            border:none;
+            color:var(--cyan);
+            font-size:12px;
+            font-weight:700;
+            font-family:'JetBrains Mono',monospace;
+            cursor:pointer;
+            text-decoration:none;
+        }
+
+        .add-photo-link:hover{
+            text-decoration:underline;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="/all_html" class="back">← все заметки</a>
+
+    <div class="card">
+        <span class="tab">профиль</span>
+
+        <div class="avatar-wrap">
+            <div class="avatar" id="avatar">
+
+    <img
+        id="avatarImg"
+        src="{{user_avatar}}"
+        alt="цощуазоайайлщйохщйаощл()*:?:%%;%:?"
+    >
+
+
+</div>
+            <div class="avatar-edit" id="openModalBtn" title="Добавить фото">✎</div>
+        </div>
+
+        <button type="button" class="add-photo-link" id="openModalLink">+ добавить фото</button>
+
+        <div class="name">{{user_name}}</div>
+        <div class="reg-date">на платформе с {{reg_date}}</div>
+
+        <span class="id-chip">id #{{user_id}}</span>
+    </div>
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <span class="tab">фото профиля</span>
+            <h3>Ссылка на изображение</h3>
+            <p>Вставь прямую ссылку на картинку (.jpg, .png, .webp)</p>
+
+            <form id="avatarForm" action="/update_avatar" method="post">
+                <input type="hidden" name="user_id" value="{{user_id}}">
+                <input
+                    type="text"
+                    name="avatar_url"
+                    id="avatarUrlInput"
+                    placeholder="https://..."
+                    autocomplete="off"
+                >
+
+                <div class="modal-buttons">
+                    <button type="button" class="modal-cancel" id="modalCancel">Отмена</button>
+                    <button type="submit" class="modal-confirm">Подтвердить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+<script>
+    const overlay = document.getElementById('modalOverlay');
+
+    const openBtns = [
+        document.getElementById('openModalBtn'),
+        document.getElementById('openModalLink')
+    ];
+
+    const cancelBtn = document.getElementById('modalCancel');
+
+
+    function openModal() {
+        overlay.classList.add('open');
+    }
+
+
+    function closeModal() {
+        overlay.classList.remove('open');
+    }
+
+
+    openBtns.forEach(btn => {
+        btn.addEventListener('click', openModal);
+    });
+
+
+    cancelBtn.addEventListener('click', closeModal);
+
+
+    overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) {
+            closeModal();
+        }
+    });
+
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeModal();
+        }
+    });
+</script> 
+
+</body>
+</html>

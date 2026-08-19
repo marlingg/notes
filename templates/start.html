@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Блокнот</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --bg:#0A0A10;
+            --surface:#15151E;
+            --surface-2:#1B1B26;
+            --line: rgba(255,255,255,0.12);
+            --acid:#C6FF3D;
+            --pink:#FF3DAE;
+            --cyan:#33E1FF;
+            --amber:#FFC23D;
+            --text:#F2F2F7;
+            --muted:#8E8EA3;
+        }
+
+        *{margin:0;padding:0;box-sizing:border-box;}
+
+        html,body{height:100%;}
+
+        body{
+            font-family:'Manrope',sans-serif;
+            background:
+                radial-gradient(circle at 1px 1px, rgba(255,255,255,0.045) 1px, transparent 1px) 0 0/24px 24px,
+                linear-gradient(180deg, #0A0A10 0%, #0D0D16 100%);
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:30px;
+            overflow:hidden;
+            position:relative;
+        }
+
+        body::before{
+            content:"";
+            position:absolute;
+            width:560px;height:560px;
+            border-radius:50%;
+            background:radial-gradient(circle, rgba(198,255,61,0.20), transparent 65%);
+            filter:blur(10px);
+            top:-180px; left:-180px;
+        }
+
+        body::after{
+            content:"";
+            position:absolute;
+            width:480px;height:480px;
+            border-radius:50%;
+            background:radial-gradient(circle, rgba(255,61,174,0.22), transparent 65%);
+            filter:blur(10px);
+            bottom:-150px; right:-150px;
+        }
+
+        .cover{
+            position:relative;
+            width:100%;
+            max-width:430px;
+            background:var(--surface);
+            border-radius:20px;
+            padding:52px 42px 40px;
+            border:2px dashed var(--cyan);
+            box-shadow:
+                0 0 60px -10px rgba(51,225,255,0.35),
+                0 30px 70px rgba(0,0,0,0.6);
+            z-index:1;
+        }
+
+        .cover-tab{
+            position:absolute;
+            top:-17px; left:40px;
+            background:var(--acid);
+            color:#0A0A10;
+            font-family:'JetBrains Mono',monospace;
+            font-weight:700;
+            font-size:12px;
+            letter-spacing:0.06em;
+            text-transform:uppercase;
+            padding:7px 14px;
+            border-radius:8px;
+            box-shadow:0 0 22px rgba(198,255,61,0.55);
+        }
+
+        .brand-mark{
+            width:56px;height:56px;
+            border-radius:14px;
+            background:var(--surface-2);
+            border:2px solid var(--pink);
+            display:flex;align-items:center;justify-content:center;
+            font-size:28px;
+            margin-bottom:26px;
+            box-shadow:0 0 28px rgba(255,61,174,0.4);
+        }
+
+        h1{
+            font-family:'Unbounded',sans-serif;
+            font-size:34px;
+            font-weight:700;
+            color:var(--text);
+            line-height:1.15;
+            margin-bottom:14px;
+            text-shadow:0 0 22px rgba(51,225,255,0.35);
+        }
+
+        h1 em{
+            font-style:normal;
+            color:var(--acid);
+            text-shadow:0 0 18px rgba(198,255,61,0.6);
+        }
+
+        .tagline{
+            color:var(--muted);
+            font-size:15px;
+            line-height:1.6;
+            margin-bottom:36px;
+            max-width:300px;
+        }
+
+        .actions{
+            display:flex;
+            flex-direction:column;
+            gap:14px;
+        }
+
+        a.btn{
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:8px;
+            text-decoration:none;
+            font-family:'Unbounded',sans-serif;
+            font-weight:600;
+            font-size:15px;
+            padding:16px 20px;
+            border-radius:12px;
+            transition:transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+        }
+
+        a.btn-primary{
+            background:var(--cyan);
+            color:#0A0A10;
+            box-shadow:0 0 30px rgba(51,225,255,0.45);
+        }
+
+        a.btn-primary:hover{
+            transform:translateY(-3px);
+            box-shadow:0 0 40px rgba(51,225,255,0.65);
+        }
+
+        a.btn-secondary{
+            background:transparent;
+            color:var(--pink);
+            border:2px solid var(--pink);
+        }
+
+        a.btn-secondary:hover{
+            background:rgba(255,61,174,0.1);
+            box-shadow:0 0 26px rgba(255,61,174,0.4);
+            transform:translateY(-3px);
+        }
+
+        .foot-note{
+            margin-top:30px;
+            font-family:'JetBrains Mono',monospace;
+            font-size:11px;
+            letter-spacing:0.04em;
+            color:var(--muted);
+            text-align:center;
+        }
+
+        @media (max-width:480px){
+            .cover{padding:44px 26px 32px;}
+            h1{font-size:28px;}
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cover">
+        <span class="cover-tab">// блокнот</span>
+        <div class="brand-mark">📓</div>
+        <h1>Твои мысли.<br><em>На максималках.</em></h1>
+        <p class="tagline">Записывай идеи, планы и заметки — и находи их за секунду.</p>
+
+        <div class="actions">
+            <a href="/autorization" class="btn btn-primary">войти →</a>
+            <a href="/create_accont" class="btn btn-secondary">создать акаунт</a>
+        </div>
+
+        <p class="foot-note">быстро · ярко · без лишнего</p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Новая заметка</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --bg:#0A0A10;
+            --surface:#15151E;
+            --surface-2:#1B1B26;
+            --line: rgba(255,255,255,0.12);
+            --acid:#C6FF3D;
+            --pink:#FF3DAE;
+            --cyan:#33E1FF;
+            --amber:#FFC23D;
+            --text:#F2F2F7;
+            --muted:#8E8EA3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background:
+                radial-gradient(circle at 1px 1px, rgba(255,255,255,0.04) 1px, transparent 1px) 0 0/24px 24px,
+                linear-gradient(180deg, #0A0A10 0%, #0D0D16 100%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+        }
+
+        /* BACK */
+
+        .back {
+            display: inline-block;
+            margin-bottom: 18px;
+            color: var(--muted);
+            text-decoration: none;
+            transition: 0.2s;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .back:hover {
+            color: var(--acid);
+        }
+
+        /* FORM */
+
+        .form-card {
+            position: relative;
+            background: var(--surface);
+            border-radius: 18px;
+            padding: 44px;
+            border: 2px dashed var(--acid);
+            box-shadow:
+                0 0 60px -10px rgba(198,255,61,0.3),
+                0 30px 70px rgba(0,0,0,0.6);
+        }
+
+        .tab {
+            position: absolute;
+            top: -16px; left: 40px;
+            background: var(--acid);
+            color: #0A0A10;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 7px 13px;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(198,255,61,0.5);
+        }
+
+        .form-header {
+            text-align: left;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .icon {
+            width: 56px;
+            height: 56px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--surface-2);
+            border: 2px solid var(--acid);
+            border-radius: 14px;
+            font-size: 26px;
+            box-shadow: 0 0 22px rgba(198, 255, 61, 0.35);
+            flex-shrink: 0;
+        }
+
+        h1 {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 23px;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* INPUTS */
+
+        .input-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 13px 4px;
+            border: none;
+            border-bottom: 2px solid var(--line);
+            border-radius: 0;
+            background: transparent;
+            color: var(--text);
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        textarea {
+            border: 2px dashed var(--line);
+            border-radius: 12px;
+            padding: 16px;
+            background: var(--surface-2);
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--acid);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #4E4E5E;
+        }
+
+        textarea {
+            min-height: 200px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        /* BUTTONS */
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .button {
+            flex: 1;
+            padding: 15px;
+            border-radius: 11px;
+            font-family: 'Unbounded', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.2s;
+            border: none;
+        }
+
+        .back-button {
+            background: var(--surface-2);
+            color: var(--muted);
+            border: 2px solid var(--line);
+        }
+
+        .back-button:hover {
+            border-color: var(--muted);
+            color: var(--text);
+        }
+
+        .submit-button {
+            background: var(--acid);
+            color: #0A0A10;
+            box-shadow: 0 0 26px rgba(198, 255, 61, 0.4);
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 36px rgba(198, 255, 61, 0.6);
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 20px;
+                align-items: flex-start;
+            }
+
+            .form-card {
+                padding: 30px 24px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/" class="back">
+        ← Вернуться к заметкам
+    </a>
+
+
+    <div class="form-card">
+        <span class="tab">новая запись</span>
+
+        <div class="form-header">
+
+            <div class="icon">
+                ✏️
+            </div>
+
+            <div>
+                <h1>Новая заметка</h1>
+                <p class="subtitle">
+                    Запиши сюда свою мысль, идею или план
+                </p>
+            </div>
+
+        </div>
+
+
+        <form action="/add" method="post">
+
+            <div class="input-group">
+
+                <label for="title">
+                    Заголовок
+                </label>
+
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="Например: Идеи для проекта"
+                    required
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label for="text">
+                    Текст заметки
+                </label>
+
+                <textarea
+                    id="text"
+                    name="text"
+                    placeholder="Начни писать..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label for="author">
+                    Автор
+                </label>
+
+                <input
+                    type="text"
+                    id="author"
+                    name="author"
+                    placeholder="Твоё имя"
+                    required
+                >
+
+            </div>
+
+
+            <div class="buttons">
+
+                <a
+                    href="/"
+                    class="button back-button"
+                >
+                    Отмена
+                </a>
+
+                <button
+                    type="submit"
+                    class="button submit-button"
+                >
+                    ✨ Создать заметку
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
