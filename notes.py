@@ -42,7 +42,7 @@ if conn:
     print("+")
 
 @app.post("/add")
-def new_post(request: Request, title: str = Form(...),     text: str = Form(...), author: str = Form(...), user_id: str | None = Cookie(default=None)):
+def new_post(request: Request, title: str = Form(...), text: str = Form(...), author: str = Form(...), user_id: str | None = Cookie(default=None)):
     sql = f"""
     INSERT INTO posts (author, textP, title, user_id)
     VALUES ('{author}', '{text}', '{title}', '{user_id}')
@@ -58,10 +58,9 @@ def new_post(request: Request, title: str = Form(...),     text: str = Form(...)
     cursor.execute(user_sql)
     user_name = cursor.fetchall()
 
-    return templates.TemplateResponse(
-            name = "all_posts.html",
-            request = request,
-            context = {"all": posts, "user_name": user_name}
+    return RedirectResponse(
+            url=f"/all_html",
+            status_code=303
         )
 
 @app.get("/add_new_html")
@@ -71,8 +70,8 @@ def add_new_html(request: Request):
 @app.get("/all_html")
 def html(request: Request, user_id: str | None = Cookie(default=None)):
 
-    sql = f"SELECT * FROM posts WHERE user_id = {user_id}"
-    cursor.execute(sql)
+    sql = f"SELECT * FROM posts WHERE user_id = %s"
+    cursor.execute(sql, (user_id,))
     posts = cursor.fetchall()
 
     user_sql = f"SELECT * FROM users WHERE user_id = {user_id}"
@@ -104,7 +103,7 @@ def delete_post(post: int, request: Request, user_id: str | None = Cookie(defaul
     #         context = { "all": posts, "user_id": user_id}
     #     )
     return RedirectResponse(
-        url=f"/all_html?userid={user_id}",
+        url=f"/all_html",
         status_code=303
     )
 
