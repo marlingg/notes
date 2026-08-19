@@ -138,13 +138,41 @@
             box-shadow:0 0 24px rgba(198,255,61,0.7);
         }
 
+        /* NAME ROW */
+
+        .name-row{
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:8px;
+            margin-bottom:8px;
+        }
+
         .name{
             font-family:'Unbounded',sans-serif;
             font-size:24px;
             font-weight:700;
             color:var(--text);
-            margin-bottom:8px;
             word-break:break-word;
+        }
+
+        .name-edit-btn{
+            flex-shrink:0;
+            width:26px; height:26px;
+            border-radius:50%;
+            background:var(--surface-2);
+            color:var(--cyan);
+            border:1px solid var(--line);
+            display:flex; align-items:center; justify-content:center;
+            font-size:12px;
+            cursor:pointer;
+            transition:0.2s;
+        }
+
+        .name-edit-btn:hover{
+            border-color:var(--cyan);
+            box-shadow:0 0 14px rgba(51,225,255,0.4);
+            transform:scale(1.08);
         }
 
         .reg-date{
@@ -208,6 +236,33 @@
         .modal .tab{
             background:var(--acid);
             box-shadow:0 0 20px rgba(198,255,61,0.55);
+        }
+
+        /* Розовый акцент для окна смены имени */
+        .modal.modal--pink{
+            border-color:var(--pink);
+            box-shadow:
+                0 0 60px -10px rgba(255,61,174,0.35),
+                0 30px 70px rgba(0,0,0,0.6);
+        }
+
+        .modal.modal--pink .tab{
+            background:var(--pink);
+            box-shadow:0 0 20px rgba(255,61,174,0.55);
+        }
+
+        .modal.modal--pink input:focus{
+            border-color:var(--pink);
+        }
+
+        .modal.modal--pink .modal-confirm{
+            background:var(--pink);
+            color:#0A0A10;
+            box-shadow:0 0 24px rgba(255,61,174,0.4);
+        }
+
+        .modal.modal--pink .modal-confirm:hover{
+            box-shadow:0 0 32px rgba(255,61,174,0.6);
         }
 
         .modal h3{
@@ -309,27 +364,29 @@
 
         <div class="avatar-wrap">
             <div class="avatar" id="avatar">
-
-    <img
-        id="avatarImg"
-        src="{{user_avatar}}"
-        alt="цощуазоайайлщйохщйаощл()*:?:%%;%:?"
-    >
-
-
-</div>
-            <div class="avatar-edit" id="openModalBtn" title="Добавить фото">✎</div>
+                <img
+                    id="avatarImg"
+                    src="{{user_avatar}}"
+                    alt="цощуазоайайлщйохщйаощл()*:?:%%;%:?"
+                >
+            </div>
+            <div class="avatar-edit" id="openAvatarModalBtn" title="Добавить фото">✎</div>
         </div>
 
-        <button type="button" class="add-photo-link" id="openModalLink">+ добавить фото</button>
+        <button type="button" class="add-photo-link" id="openAvatarModalLink">+ добавить фото</button>
 
-        <div class="name">{{user_name}}</div>
+        <div class="name-row">
+            <div class="name">{{user_name}}</div>
+            <div class="name-edit-btn" id="openNameModalBtn" title="Изменить имя">✎</div>
+        </div>
+
         <div class="reg-date">на платформе с {{reg_date}}</div>
 
         <span class="id-chip">id #{{user_id}}</span>
     </div>
-    <!-- MODAL -->
-    <div class="modal-overlay" id="modalOverlay">
+
+    <!-- MODAL: АВАТАР -->
+    <div class="modal-overlay" id="avatarModalOverlay">
         <div class="modal">
             <span class="tab">фото профиля</span>
             <h3>Ссылка на изображение</h3>
@@ -346,7 +403,33 @@
                 >
 
                 <div class="modal-buttons">
-                    <button type="button" class="modal-cancel" id="modalCancel">Отмена</button>
+                    <button type="button" class="modal-cancel" id="avatarModalCancel">Отмена</button>
+                    <button type="submit" class="modal-confirm">Подтвердить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ИМЯ -->
+    <div class="modal-overlay" id="nameModalOverlay">
+        <div class="modal modal--pink">
+            <span class="tab">имя профиля</span>
+            <h3>Новый ник</h3>
+            <p>Введи имя, которое будут видеть другие</p>
+
+            <form id="nameForm" action="/update_name" method="post">
+                <input type="hidden" name="user_id" value="{{user_id}}">
+                <input
+                    type="text"
+                    name="new_name"
+                    id="nameInput"
+                    placeholder="Твой ник..."
+                    autocomplete="off"
+                    maxlength="32"
+                >
+
+                <div class="modal-buttons">
+                    <button type="button" class="modal-cancel" id="nameModalCancel">Отмена</button>
                     <button type="submit" class="modal-confirm">Подтвердить</button>
                 </div>
             </form>
@@ -354,47 +437,43 @@
     </div>
 
 <script>
-    const overlay = document.getElementById('modalOverlay');
+    function setupModal(overlayId, openBtnIds, cancelBtnId) {
+        const overlay = document.getElementById(overlayId);
+        const cancelBtn = document.getElementById(cancelBtnId);
 
-    const openBtns = [
-        document.getElementById('openModalBtn'),
-        document.getElementById('openModalLink')
-    ];
+        function openModal() {
+            overlay.classList.add('open');
+        }
 
-    const cancelBtn = document.getElementById('modalCancel');
+        function closeModal() {
+            overlay.classList.remove('open');
+        }
 
+        openBtnIds.forEach(id => {
+            const btn = document.getElementById(id);
+            if (btn) btn.addEventListener('click', openModal);
+        });
 
-    function openModal() {
-        overlay.classList.add('open');
+        cancelBtn.addEventListener('click', closeModal);
+
+        overlay.addEventListener('click', function(e) {
+            if (e.target === overlay) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        return { openModal, closeModal };
     }
 
-
-    function closeModal() {
-        overlay.classList.remove('open');
-    }
-
-
-    openBtns.forEach(btn => {
-        btn.addEventListener('click', openModal);
-    });
-
-
-    cancelBtn.addEventListener('click', closeModal);
-
-
-    overlay.addEventListener('click', function(e) {
-        if (e.target === overlay) {
-            closeModal();
-        }
-    });
-
-
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-            closeModal();
-        }
-    });
-</script> 
+    setupModal('avatarModalOverlay', ['openAvatarModalBtn', 'openAvatarModalLink'], 'avatarModalCancel');
+    setupModal('nameModalOverlay', ['openNameModalBtn'], 'nameModalCancel');
+</script>
 
 </body>
 </html>
